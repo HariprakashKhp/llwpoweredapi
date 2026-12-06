@@ -1,0 +1,14 @@
+.venv/
+.git/
+.vscode/
+.pytest_cache/
+**/__pycache__/
+*.pyc
+
+.env
+.env.*
+!.env.example
+
+**/uploads/
+**/*.pdf
+src/llmpoweredapi/tests/

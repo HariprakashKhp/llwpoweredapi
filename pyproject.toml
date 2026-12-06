@@ -7,10 +7,26 @@ authors = [
     { name = "hariprakashkhp", email = "hariprakash.khp@gmail.com" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "dotenv>=0.9.9",
+    "fastapi[standard]>=0.165.2",
+    "langchain>=1.5.2",
+    "langchain-core>=1.9.1",
+    "langchain-openai>=1.8.7",
+    "pydantic>=2.14.4",
+]
 
 [project.scripts]
 llmpoweredapi = "llmpoweredapi:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["src/llmpoweredapi/tests"]
 
 [build-system]
 requires = ["uv_build>=0.12.10,<0.13.0"]
