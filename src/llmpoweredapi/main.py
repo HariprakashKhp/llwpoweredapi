@@ -56,7 +56,7 @@ async def extract_invoice(file: UploadFile = File(...)):
         use_responses_api=True
     )
     extractor = llm.with_structured_output(Invoice, method="json_schema", strict=True)
-    result = extractor.invoke([message]).model_dump_json(indent=2)
+    result = extractor.invoke([message]).model_dump(mode="json")
     print(result)
     return JSONResponse(content=result)
 

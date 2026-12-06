@@ -1,4 +1,3 @@
-import json
 from base64 import b64decode
 from unittest.mock import MagicMock
 
@@ -55,7 +54,7 @@ def test_extract_invoice_returns_model_fields(client, tmp_path, monkeypatch):
     )
 
     assert response.status_code == 200
-    assert json.loads(response.json()) == {
+    assert response.json() == {
         "invoice_number": "INV-1042",
         "amount": 159900,
         "due_date": "2026-04-30",
